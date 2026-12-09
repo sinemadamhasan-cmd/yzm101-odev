@@ -27,7 +27,7 @@ BİTİR
 
 ## 3. Akış Şeması
 
-![ATM Para Çekme Akış Şeması](assets/flowchart.png)
+![ATM Para Çekme Akış Şeması](assets/flowfart.png)
 
 ## 4. Kullanılan Araçlar ve Karşılaşılan Zorluklar
 
