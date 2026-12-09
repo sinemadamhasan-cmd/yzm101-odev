@@ -6,7 +6,7 @@
 
 ## 1. Problem Tanımı
 
-Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutarın sıfırdan büyük olup olmadığı kontrol edilir. Daha sonra çekilmek istenen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir. PIN üç kez yanlış girilirse kart bloke edilir ve işlem sonlandırılır.
+Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutarın sıfırdan büyük olup olmadığı kontrol edilir. Daha sonra çekilmek istenen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir. PIN üçten fazla yanlış girilirse kart bloke edilir ve işlem sonlandırılır.
 
 ## 2. Sözde Kod
 
@@ -58,7 +58,7 @@ DEĞİLSE
 
     YAZ "Hatalı PIN"
 
-    EĞER deneme >= 3 ise
+    EĞER deneme > 3 ise
 
         Kartı bloke et
 
@@ -70,7 +70,7 @@ DEĞİLSE
 
 SON
 
-PIN yanlış ve deneme < 3 olduğu sürece tekrarla
+PIN yanlış ve deneme =< 3 olduğu sürece tekrarla
 
 BİTİR
 ## 3. Akış Şeması
@@ -81,7 +81,7 @@ BİTİR
 
 **Kullanılan araçlar:** Mermaid Live Editor, GitHub.
 
-**Karşılaşılan zorluklar:** PIN deneme hakkının kontrol edilmesi, bakiye ve para çekme limitlerinin belirlenmesi ve farklı koşulların akış şemasında gösterilmesi.
+**Karşılaşılan zorluklar:** PIN deneme hakkının ve bakiyenin kontrol edilmesi ve farklı koşulların akış şemasında gösterilmesi.
 
 ## 5. GitHub Depo Bağlantısı
 
