@@ -62,7 +62,7 @@ BİTİR
 
 **Kullanılan araçlar:** Mermaid Live Editor, GitHub.
 
-**Karşılaşılan zorluklar:** PIN deneme hakkının ve bakiyenin kontrol edilmesi ve farklı koşulların akış şemasında gösterilmesi.
+**Karşılaşılan zorluklar:** PIN deneme hakkının sınırlandırılması ve bakiye kontrolünün doğru şekilde yapılması.
 
 ## 5. GitHub Depo Bağlantısı
 
