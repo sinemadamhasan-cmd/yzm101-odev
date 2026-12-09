@@ -10,8 +10,11 @@ Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı
 
 ## 2. Sözde Kod
 BAŞLA
+
 deneme = 0
+
 Kartı tak
+
 TEKRARLA
     PIN gir
 
