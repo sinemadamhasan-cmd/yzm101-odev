@@ -16,6 +16,7 @@ deneme = 0
 Kartı tak
 
 TEKRARLA
+
     PIN gir
 
     EĞER PIN doğruysa
