@@ -56,13 +56,17 @@ BİTİR
 
 ## 3. Akış Şeması
 
+
 ![ATM Para Çekme Akış Şeması](assets/flowfart.png)
 
+
 ## 4. Kullanılan Araçlar ve Karşılaşılan Zorluklar
+
 
 **Kullanılan araçlar:** Mermaid Live Editor, GitHub.
 
 **Karşılaşılan zorluklar:** PIN deneme hakkının sınırlandırılması ve bakiye kontrolünün doğru şekilde yapılması.
+
 
 ## 5. GitHub Depo Bağlantısı
 
