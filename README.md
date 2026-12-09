@@ -6,9 +6,10 @@
 
 ## 1. Problem Tanımı
 
-Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir ve işlem tamamlanır.
+Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutarın sıfırdan büyük olup olmadığı kontrol edilir. Daha sonra çekilmek istenen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir. PIN üç kez yanlış girilirse kart bloke edilir ve işlem sonlandırılır.
 
 ## 2. Sözde Kod
+
 BAŞLA
 
 deneme = 0
@@ -17,32 +18,59 @@ Kartı tak
 
 TEKRARLA
 
-    PIN gir
+PIN gir
 
-    EĞER PIN doğruysa
-        Para çekme tutarını gir
+EĞER PIN doğruysa
+
+    Bakiyeyi göster
+
+    Para çekme tutarını gir
+
+    EĞER çekilecek tutar > 0 ise
 
         EĞER bakiye >= çekilecek tutar ise
+
             bakiye = bakiye - çekilecek tutar
+
             Parayı teslim et
-            Kartı iade et
+
             YAZ "İşlem başarılı"
+
         DEĞİLSE
+
             YAZ "Yetersiz bakiye"
-            Kartı iade et
+
         SON
+
+    DEĞİLSE
+
+        YAZ "Geçersiz tutar"
+
+    SON
+
+    Kartı iade et
+
+    BİTİR
+
+DEĞİLSE
+
+    deneme = deneme + 1
+
+    YAZ "Hatalı PIN"
+
+    EĞER deneme >= 3 ise
+
+        Kartı bloke et
+
+        YAZ "Kart bloke edildi"
 
         BİTİR
 
-    DEĞİLSE
-        deneme = deneme + 1
-        YAZ "Hatalı PIN"
+    SON
 
-        EĞER deneme >= 3 ise
-            Kartı bloke et
-            YAZ "Kart bloke edildi"
-            BİTİR
-        SON
+SON
+
+PIN yanlış ve deneme < 3 olduğu sürece tekrarla
 
 BİTİR
 ## 3. Akış Şeması
