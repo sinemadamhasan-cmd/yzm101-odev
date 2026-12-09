@@ -26,7 +26,7 @@ BAŞLA
 BİTİR
 
 ## 3. Akış Şeması
-assets/flowfart.png
+[assets/flowfart.png]
 
 ## 4. Kullanılan Araçlar ve Karşılaşılan Zorluklar
 
