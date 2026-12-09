@@ -9,22 +9,44 @@
 Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir ve işlem tamamlanır.
 
 ## 2. Sözde Kod
-
 BAŞLA
 
-1. Kartı ATM'ye tak.
-2. PIN deneme sayısını sıfırla.
-3. PIN şifresini iste.
-4. PIN yanlışsa deneme sayısını artır. Üç hak dolmadıysa tekrar iste.
-5. Üç deneme de yanlışsa kartı iade et ve işlemi bitir.
-6. PIN doğruysa bakiyeyi göster.
-7. Çekilecek tutarı iste.
-8. Bakiye ve ATM'deki nakit yeterliyse bakiyeyi güncelle ve parayı teslim et.
-9. Koşullar sağlanmıyorsa uygun uyarıyı göster.
-10. Kartı iade et.
+deneme = 0
+
+Kartı tak
+
+TEKRARLA
+    PIN gir
+
+    EĞER PIN doğruysa
+        Para çekme tutarını gir
+
+        EĞER bakiye >= çekilecek tutar ise
+            bakiye = bakiye - çekilecek tutar
+            Parayı teslim et
+            Kartı iade et
+            YAZ "İşlem başarılı"
+        DEĞİLSE
+            YAZ "Yetersiz bakiye"
+            Kartı iade et
+        SON
+
+        BİTİR
+
+    DEĞİLSE
+        deneme = deneme + 1
+        YAZ "Hatalı PIN"
+
+        EĞER deneme >= 3 ise
+            Kartı bloke et
+            YAZ "Kart bloke edildi"
+            BİTİR
+        SON
+    SON
+
+DENEME BİTENE KADAR
 
 BİTİR
-
 ## 3. Akış Şeması
 
 ![ATM Para Çekme Akış Şeması](assets/flowfart.png)
