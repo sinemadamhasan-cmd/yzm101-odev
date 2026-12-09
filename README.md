@@ -9,70 +9,51 @@
 Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutarın sıfırdan büyük olup olmadığı kontrol edilir. Daha sonra çekilmek istenen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir. PIN üçten fazla yanlış girilirse kart bloke edilir ve işlem sonlandırılır.
 
 ## 2. Sözde Kod
+**BAŞLA**
 
-BAŞLA
+Deneme sayısı = 0
 
-deneme = 0
+Kartı ATM'ye tak.
 
-Kartı tak
+**TEKRARLA:**
 
-TEKRARLA
+GİRDİ: PIN şifresi
 
-PIN gir
+EĞER PIN doğruysa:
 
-EĞER PIN doğruysa
+- GİRDİ: Para çekme tutarı.
 
-    Bakiyeyi göster
+- EĞER bakiye >= çekilecek tutar ise:
+  - Bakiye = Bakiye - çekilecek tutar.
+  - ÇIKTI: "Paranızı alınız."
+  - Kartı iade et.
+  - ÇIKTI: "İşlem başarılı."
 
-    Para çekme tutarını gir
+- DEĞİLSE:
+  - ÇIKTI: "Yetersiz bakiye."
+  - Kartı iade et.
 
-    EĞER çekilecek tutar > 0 ise
+- SON
 
-        EĞER bakiye >= çekilecek tutar ise
+- Döngüden çık.
 
-            bakiye = bakiye - çekilecek tutar
+DEĞİLSE:
 
-            Parayı teslim et
+- Deneme sayısı = Deneme sayısı + 1.
+- ÇIKTI: "Hatalı PIN."
 
-            YAZ "İşlem başarılı"
+- EĞER deneme sayısı < 3 ise:
+  - PIN tekrar istenir.
 
-        DEĞİLSE
+- DEĞİLSE:
+  - Kartı bloke et.
+  - ÇIKTI: "Kart bloke edildi."
+  - Döngüden çık.
 
-            YAZ "Yetersiz bakiye"
-
-        SON
-
-    DEĞİLSE
-
-        YAZ "Geçersiz tutar"
-
-    SON
-
-    Kartı iade et
-
-    BİTİR
-
-DEĞİLSE
-
-    deneme = deneme + 1
-
-    YAZ "Hatalı PIN"
-
-    EĞER deneme > 3 ise
-
-        Kartı bloke et
-
-        YAZ "Kart bloke edildi"
-
-        BİTİR
-
-    SON
-
-SON
-
-PIN yanlış ve deneme =< 3 olduğu sürece tekrarla
+- SON
 
 BİTİR
+
 ## 3. Akış Şeması
 
 ![ATM Para Çekme Akış Şeması](assets/flowfart.png)
@@ -85,4 +66,4 @@ BİTİR
 
 ## 5. GitHub Depo Bağlantısı
 
-https://github.com/sinemadamhasan-cmd/yzm101-odev/edit/main/README.md
+https://github.com/sinemadamhasan-cmd/yzm101-odev
