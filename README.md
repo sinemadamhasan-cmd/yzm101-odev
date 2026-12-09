@@ -10,11 +10,8 @@ Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı
 
 ## 2. Sözde Kod
 BAŞLA
-
 deneme = 0
-
 Kartı tak
-
 TEKRARLA
     PIN gir
 
@@ -42,9 +39,6 @@ TEKRARLA
             YAZ "Kart bloke edildi"
             BİTİR
         SON
-    SON
-
-DENEME BİTENE KADAR
 
 BİTİR
 ## 3. Akış Şeması
