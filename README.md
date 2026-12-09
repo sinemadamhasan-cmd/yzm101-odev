@@ -6,7 +6,7 @@
 
 ## 1. Problem Tanımı
 
-Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını takar ve PIN şifresini girer. PIN için üç deneme hakkı bulunur. Şifre doğruysa bakiye kontrol edilir. Para çekme limiti, geçerli tutar ve ATM'deki nakit miktarı kontrol edilir. Bütün koşullar sağlanırsa para teslim edilir ve bakiye güncellenir.
+Bu algoritma, ATM üzerinden para çekme işlemini gerçekleştirir. Kullanıcı kartını ATM'ye takar ve PIN şifresini girer. PIN şifresi için en fazla üç deneme hakkı bulunur. Şifre doğru girildiğinde kullanıcının hesap bakiyesi gösterilir ve çekmek istediği tutar istenir. Girilen tutar hesap bakiyesiyle karşılaştırılır. Bakiye yeterliyse hesap bakiyesi güncellenir ve para kullanıcıya teslim edilir. Bakiye yetersizse kullanıcıya uyarı mesajı gösterilir. İşlem sonunda kart iade edilir ve işlem tamamlanır.
 
 ## 2. Sözde Kod
 
